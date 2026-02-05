@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NeuroSim Clinical Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#07b6d5",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#050505",
+                        "slate-950": "#050505",
+                        "slate-900": "#0f172a",
+                        "accent-red": "#ef4444",
+                        "accent-amber": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-bg {
+            background: #0a0a0a;
+            border-right: 1px solid #1e293b;
+        }
+
+        .canvas-bg {
+            background: #050505;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-200 antialiased overflow-hidden h-screen flex">
+    <!-- Left Sidebar: Controls -->
+    <aside class="w-80 sidebar-bg flex flex-col h-full shrink-0">
+        <div class="p-6 border-b border-slate-800">
+            <div class="flex flex-col">
+                <h1 class="text-primary text-xl font-bold tracking-tight flex items-center gap-2">
+                    <span class="material-symbols-outlined">neurology</span> NeuroSim AI
+                </h1>
+                <p class="text-slate-500 text-xs font-medium uppercase tracking-widest mt-1">Clinical Command Center</p>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
+            <!-- Clinical Scenario -->
+            <div>
+                <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-lg">pulse_alert</span> Clinical Scenario
+                </h3>
+                <nav class="space-y-1">
+                    <div
+                        class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary mb-2">
+                        <span class="material-symbols-outlined text-[20px]">near_me</span>
+                        <p class="text-sm font-medium">Patient Routing</p>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">pill</span>
+                        <p class="text-sm font-medium">Bridging Therapy</p>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">crop_free</span>
+                        <p class="text-sm font-medium">Imaging Pathway</p>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">alt_route</span>
+                        <p class="text-sm font-medium">Tandem Lesion</p>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">error_circle_rounded</span>
+                        <p class="text-sm font-medium">Large Core</p>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px]">schedule</span>
+                        <p class="text-sm font-medium">Wake-Up Stroke</p>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Simulation Mode -->
+            <div class="pt-4 border-t border-slate-800">
+                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-lg">auto_awesome</span> Simulation Mode
+                </h3>
+                <div class="bg-slate-900 p-1 rounded-lg border border-slate-800 flex flex-col gap-1">
+                    <button
+                        class="bg-primary/20 text-primary border border-primary/20 w-full py-2 rounded text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                        <span class="material-symbols-outlined text-[18px]">target</span> Deterministic
+                    </button>
+                    <button
+                        class="text-slate-500 hover:text-slate-300 w-full py-2 rounded text-sm font-medium flex items-center justify-center gap-2 transition-all">
+                        <span class="material-symbols-outlined text-[18px]">all_inclusive</span> Uncertainty
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-2 text-center">Single-point outcome estimates</p>
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-6 pt-4 border-t border-slate-800">
+                <!-- Transfer Delay -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-medium text-slate-200">Transfer Delay</label>
+                        <span class="text-sm font-bold text-primary">45 <span
+                                class="text-[10px] text-slate-500 font-normal">min</span></span>
+                    </div>
+                    <input type="range"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary"
+                        min="0" max="120" value="45">
+                    <div class="flex justify-between text-[10px] text-slate-600 font-mono">
+                        <span>0min</span>
+                        <span>120min</span>
+                    </div>
+                </div>
+
+                <!-- Door to Groin -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-medium text-slate-200">Door-to-Groin Time</label>
+                        <span class="text-sm font-bold text-primary">60 <span
+                                class="text-[10px] text-slate-500 font-normal">min</span></span>
+                    </div>
+                    <input type="range"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary"
+                        min="25" max="120" value="60">
+                    <div class="flex justify-between text-[10px] text-slate-600 font-mono">
+                        <span>25min</span>
+                        <span>120min</span>
+                    </div>
+                </div>
+
+                <!-- IVT Workflow Delay -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-sm font-medium text-slate-200">IVT Workflow Delay</label>
+                        <span class="text-sm font-bold text-primary">8 <span
+                                class="text-[10px] text-slate-500 font-normal">min</span></span>
+                    </div>
+                    <input type="range"
+                        class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary"
+                        min="0" max="20" value="8">
+                    <div class="flex justify-between text-[10px] text-slate-600 font-mono">
+                        <span>0min</span>
+                        <span>20min</span>
+                    </div>
+                </div>
+
+                <!-- Shared Physiology -->
+                <div>
+                    <label class="text-sm font-bold text-slate-200 mb-3 block">Shared Physiology</label>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-medium text-slate-300">SBP Target</label>
+                            <span class="text-sm font-bold text-primary">140 <span
+                                    class="text-[10px] text-slate-500 font-normal">mmHg</span></span>
+                        </div>
+                        <input type="range"
+                            class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary"
+                            min="100" max="200" value="140">
+                        <div class="flex justify-between text-[10px] text-slate-600 font-mono">
+                            <span>100mmHg</span>
+                            <span>200mmHg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-slate-900/50">
+            <button
+                class="w-full h-11 bg-primary hover:bg-primary/90 text-slate-950 text-sm font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">add_circle</span> New Scenario
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden canvas-bg">
+        <!-- Top Glass Ticker Strip (Causal Impact) -->
+        <header class="h-16 flex items-center px-6 glass border-x-0 border-t-0 z-10">
+            <div class="flex items-center gap-4 w-full">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="px-3 py-1 bg-primary/20 rounded border border-primary/30 text-xs font-bold text-primary">
+                        Action (A)</div>
+                    <span class="material-symbols-outlined text-slate-600">arrow_forward</span>
+                    <div
+                        class="px-3 py-1 bg-accent-amber/20 rounded border border-accent-amber/30 text-xs font-bold text-accent-amber">
+                        Mediator (M)</div>
+                    <span class="material-symbols-outlined text-slate-600">arrow_forward</span>
+                    <div
+                        class="px-3 py-1 bg-accent-red/20 rounded border border-accent-red/30 text-xs font-bold text-accent-red">
+                        Outcome (Y)</div>
+                </div>
+                <div class="h-4 w-[1px] bg-slate-700 mx-4"></div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar">
+                    <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700">
+                        <span class="material-symbols-outlined text-green-400 text-sm">trending_up</span>
+                        <p class="text-[11px] font-medium text-slate-300">mRS 0-2: <span
+                                class="text-white">+12.4%</span></p>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700">
+                        <span class="material-symbols-outlined text-red-400 text-sm">trending_down</span>
+                        <p class="text-[11px] font-medium text-slate-300">Mortality: <span
+                                class="text-white">-4.2%</span></p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Canvas Area -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+            <!-- Top Section: Imaging & Phenotype -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Imaging Thumbnails -->
+                <div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-3">
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] border border-slate-800 group">
+                        <img class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 transition-all"
+                            data-alt="Brain CTP scan showing perfusion map"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvy4A94qjW0jlNFpnB6N7scn861xm46Tje5S0mF1hrOSDTUvVYHsv3q2Hg1GAJex-D31MTlvlEdh2xEMI7PcJVoi1pOqbJVIlUIR27RaOiQEZEisnLNTKC2LUPuHcdKD9MLFdI0dPkJhEMgLtVSWgb0xK4wjY7fQf9i2ZWw6_gDMvrcgc9I2RQXmLPTURWdUqzLuXcYzOui8aqPQ67YVegH4h81BwBntAjSaJEa7ydY6EEYgGVaD1jTCzdBySQLY3H-WIJTWVYAgU" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex flex-col justify-end">
+                            <span class="text-[10px] font-bold text-primary uppercase tracking-tighter">CTP
+                                Perfusion</span>
+                        </div>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] border border-slate-800 group">
+                        <img class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 transition-all"
+                            data-alt="Brain CBV scan axial view"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBAdKm2cOeOu_59MKUMaAIfmOFJJEkLJJYAPZACJW49NKaadgYaBq1rYT7RKOX9DkT17UqWksQcwb6M2tSdjK3vYmg7hL-hm-722DfCiQgYvkgIN0tGaPf1sdYMo-7oBMRYieJGwsPXE-ZbHMxXPqcXaQ-oYEDSGV60SN0n9VBYJzzlQfMqBdO_WDnKoJKExtYlRRPjzjPqbSaLJwhSTgjFU0vQqq69GRj9Ob81ywQMEBDS04mIvZS92fHIRPX91JsNkOZeVEzDRg" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex flex-col justify-end">
+                            <span class="text-[10px] font-bold text-accent-amber uppercase tracking-tighter">CBV
+                                Map</span>
+                        </div>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden aspect-[4/3] border border-slate-800 group">
+                        <img class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 transition-all"
+                            data-alt="Brain CTA angiogram vessels"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuARKuA3Lfi8dI3jb-nWBxDQUgTAaJUG-1gwTv7Q2mWAoAFM-_7vaYhoUMk46yDK6WDf7mQz1eeNCEz3xNoeUa9vr7IcKlNl1OA0kQ5IjUvzLIkgk8KXzL-7XfQEyr20_YiK09yzVzdaFISOXJ2nCofc6MFQ9vd6iZX39rTPKlU8G1Srie03bOpLXQYeyk_7UTdGBIkcPVng47-wWMTrZWitDaqPCaCKQP_YTpHtP0tZRRlU6whx7jpUCZ5vwuMnApbnGbVpLq85eEc" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex flex-col justify-end">
+                            <span class="text-[10px] font-bold text-accent-red uppercase tracking-tighter">CTA
+                                Vessels</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Phenotype & Vitals -->
+                <div class="col-span-12 lg:col-span-4 bg-slate-900/30 rounded-xl border border-slate-800 p-4">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <div class="px-3 py-1 bg-slate-800 rounded-lg text-xs font-semibold text-slate-300">Age: 72y
+                        </div>
+                        <div class="px-3 py-1 bg-slate-800 rounded-lg text-xs font-semibold text-slate-300">NIHSS: 18
+                        </div>
+                        <div class="px-3 py-1 bg-slate-800 rounded-lg text-xs font-semibold text-slate-300">Collaterals:
+                            Good</div>
+                        <div
+                            class="px-3 py-1 bg-primary/20 text-primary border border-primary/20 rounded-lg text-xs font-semibold">
+                            LVO: M1 segment</div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-bold text-slate-500 uppercase">
+                                <span>MAP (Mean Arterial)</span>
+                                <span class="text-slate-300">102 mmHg</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full w-[80%] bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-bold text-slate-500 uppercase">
+                                <span>Core Volume</span>
+                                <span class="text-slate-300">24 mL</span>
+                            </div>
+                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full w-[25%] bg-accent-red"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Middle Section: Tissue Fate & Comparison -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Tissue Fate Donut -->
+                <div class="col-span-12 lg:col-span-6 glass rounded-2xl p-6 flex items-center justify-between">
+                    <div class="w-1/2 relative flex items-center justify-center">
+                        <svg class="w-40 h-40 transform -rotate-90">
+                            <!-- Background Circle -->
+                            <circle cx="80" cy="80" fill="transparent" r="70" stroke="#1e293b" stroke-width="20">
+                            </circle>
+
+                            <!-- Salvage (Cyan) - Largest portion, starts after others -->
+                            <!-- Total 214. Salvage 142 is ~66%. Dash ~292. Offset 0 (starts at top, goes clockwise? No, SVG dashoffset behavior is tricky) -->
+                            <!-- Stacked approach: 
+                                Total C = 440.
+                                Core (24/214) = 11% -> 48px.
+                                Penumbra (48/214) = 22% -> 97px.
+                                Salvage (142/214) = 66% -> 290px.
+                             -->
+
+                            <!-- Salvage (Cyan) -->
+                            <circle cx="80" cy="80" fill="transparent" r="70" stroke="#07b6d5"
+                                stroke-dasharray="290 440" stroke-dashoffset="-145" stroke-width="20"></circle>
+
+                            <!-- Penumbra (Amber) -->
+                            <circle cx="80" cy="80" fill="transparent" r="70" stroke="#f59e0b" stroke-dasharray="97 440"
+                                stroke-dashoffset="-48" stroke-width="20"></circle>
+
+                            <!-- Core (Red) - Starts at 0 -->
+                            <circle cx="80" cy="80" fill="transparent" r="70" stroke="#ef4444" stroke-dasharray="48 440"
+                                stroke-dashoffset="0" stroke-width="20"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-2xl font-bold text-white">214</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">Total cc</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 pl-6 space-y-4">
+                        <h3 class="text-sm font-bold text-white mb-2">Tissue Prediction</h3>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-primary"></div>
+                            <p class="text-xs text-slate-400">Salvageable: <span class="text-white font-bold">142
+                                    cc</span></p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-accent-amber"></div>
+                            <p class="text-xs text-slate-400">Penumbra: <span class="text-white font-bold">48 cc</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-accent-red"></div>
+                            <p class="text-xs text-slate-400">Core: <span class="text-white font-bold">24 cc</span></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Comparison Bar Chart -->
+                <div class="col-span-12 lg:col-span-6 glass rounded-2xl p-6">
+                    <h3 class="text-sm font-bold text-white mb-6">Outcome Comparison</h3>
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">mRS 0-2 (Good Recovery)</span>
+                                <div class="flex gap-4">
+                                    <span class="text-slate-500">Baseline: 34%</span>
+                                    <span class="text-primary font-bold">Target: 58%</span>
+                                </div>
+                            </div>
+                            <div class="flex h-3 w-full bg-slate-800/50 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-700" style="width: 34%"></div>
+                                <div class="h-full bg-primary" style="width: 24%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Mortality Risk</span>
+                                <div class="flex gap-4">
+                                    <span class="text-slate-500">Baseline: 22%</span>
+                                    <span class="text-accent-red font-bold">Target: 14%</span>
+                                </div>
+                            </div>
+                            <div class="flex h-3 w-full bg-slate-800/50 rounded-full overflow-hidden">
+                                <div class="h-full bg-accent-red" style="width: 14%"></div>
+                                <div class="h-full bg-slate-700" style="width: 8%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Section: DAG & Narrative -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Directed Acyclic Graph (DAG) -->
+                <div class="col-span-12 lg:col-span-8 glass rounded-2xl p-6 min-h-[300px] relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Recovery Trajectory Analysis</h3>
+                            <p class="text-[10px] text-slate-400 font-medium">Outcome Probability vs. Time to Treatment
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-slate-500"></div>
+                                <span class="text-[10px] text-slate-400">Standard</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-primary shadow shadow-primary/50"></div>
+                                <span class="text-[10px] text-primary font-bold">AI Optimized</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graph Container -->
+                    <div class="relative w-full h-[220px] pt-4">
+                        <svg class="w-full h-full overflow-visible" viewBox="0 0 800 220" preserveAspectRatio="none">
+                            <!-- Grid Lines -->
+                            <line x1="0" y1="200" x2="800" y2="200" stroke="#1e293b" stroke-width="1" />
+                            <line x1="0" y1="150" x2="800" y2="150" stroke="#1e293b" stroke-width="1"
+                                stroke-dasharray="4 4" />
+                            <line x1="0" y1="100" x2="800" y2="100" stroke="#1e293b" stroke-width="1"
+                                stroke-dasharray="4 4" />
+                            <line x1="0" y1="50" x2="800" y2="50" stroke="#1e293b" stroke-width="1"
+                                stroke-dasharray="4 4" />
+
+                            <!-- Standard Care Line (Fading) -->
+                            <path d="M 0,60 Q 200,90 400,160 T 800,190" fill="none" stroke="#64748b" stroke-width="2"
+                                stroke-dasharray="4 4" opacity="0.6" />
+
+                            <!-- AI Optimized Line (High) -->
+                            <path d="M 0,30 Q 300,45 600,60 T 800,100" fill="none" stroke="#07b6d5" stroke-width="3"
+                                filter="drop-shadow(0 0 4px rgba(7,182,213,0.3))" />
+
+                            <!-- Key Data Points -->
+                            <g transform="translate(600, 60)">
+                                <circle r="4" fill="#050505" stroke="#07b6d5" stroke-width="2" />
+                                <rect x="-35" y="-35" width="70" height="24" rx="4" fill="#07b6d5" />
+                                <text x="0" y="-19" text-anchor="middle" font-size="10" font-weight="bold"
+                                    fill="#000">72% Prob</text>
+                                <line x1="0" y1="-11" x2="0" y2="-4" stroke="#07b6d5" stroke-width="1" />
+                            </g>
+
+                            <g transform="translate(400, 160)">
+                                <circle r="4" fill="#050505" stroke="#64748b" stroke-width="2" />
+                                <rect x="-35" y="15" width="70" height="24" rx="4" fill="#1e293b" stroke="#334155" />
+                                <text x="0" y="31" text-anchor="middle" font-size="10" font-weight="bold"
+                                    fill="#94a3b8">34% Prob</text>
+                                <line x1="0" y1="4" x2="0" y2="15" stroke="#64748b" stroke-width="1" />
+                            </g>
+
+                            <!-- Gradient Area under AI Line (Optional aesthetic) -->
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#07b6d5;stop-opacity:0.1" />
+                                    <stop offset="100%" style="stop-color:#07b6d5;stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M 0,30 Q 300,45 600,60 T 800,100 V 200 H 0 Z" fill="url(#grad1)" />
+                        </svg>
+
+                        <!-- X Axis Labels -->
+                        <div
+                            class="absolute bottom-[-20px] left-0 w-full flex justify-between text-[10px] text-slate-500 font-medium px-1">
+                            <span>0 min</span>
+                            <span>30 min</span>
+                            <span>60 min</span>
+                            <span>90 min</span>
+                            <span>120 min</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Explanation Narrative -->
+                <div class="col-span-12 lg:col-span-4 bg-slate-900 rounded-2xl p-6 border border-slate-800">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider">Patient Explanation</h3>
+                    </div>
+                    <div class="text-xs leading-relaxed text-slate-400 space-y-3">
+                        <p>Based on current parameters, <span class="text-white font-medium">Bridging Therapy</span> is
+                            predicted to yield a <span class="text-primary font-bold">24% increase</span> in the
+                            probability of achieving functional independence (mRS 0-2).</p>
+                        <p>The causal path suggests <span class="text-accent-amber">collateral status</span> is the
+                            primary mediator. Reducing <span class="text-white">door-to-needle time</span> by even 10
+                            minutes could significantly mitigate core expansion risk.</p>
+                        <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 italic text-[11px]">
+                            "The system recommends prioritizing immediate thrombectomy over further diagnostic imaging
+                            given the large penumbral volume."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
